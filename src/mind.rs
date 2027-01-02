@@ -1189,6 +1189,26 @@ pub fn forgot(memory: &Memory, say: &str) -> Option<String> {
         "didn't mention",
         "you'd have to tell",
         "you would have to tell",
+        // The same in other languages.
+        "weiß ich nicht",
+        "weiß nicht",
+        "weiß leider",
+        "nichts von de",
+        "nicht gesagt",
+        "nicht erzählt",
+        "nicht verraten",
+        "no me has",
+        "no me dijiste",
+        "no lo sé",
+        "no sé",
+        "ne m'as pas",
+        "ne sais pas",
+        "non mi hai",
+        "non lo so",
+        "não me disse",
+        "não sei",
+        "niet verteld",
+        "weet ik niet",
     ];
     // "cat name?" and she only asks back what they will call it.
     let newest_one = newest(memory).trim();
@@ -1957,6 +1977,17 @@ fn known(hers: &str, words: &str) -> bool {
 }
 
 impl Thought {
+    /// "cat: Socks" once made her want the camera, which nobody asked for: then
+    /// there was no answer at all.
+    pub fn says_nothing(&self, memory: &Memory) -> bool {
+        self.to_person.trim().is_empty()
+            && self.tasks.is_empty()
+            && self.routines.is_empty()
+            && self.forget.is_empty()
+            && !crate::settings::may_want_a_look(newest(memory))
+            && crate::settings::told_to_look(newest(memory)).is_none()
+    }
+
     /// What the model wants to look at first.
     pub fn looks(&self) -> Option<Do> {
         let named = LOOKS.iter().find(|(name, _)| *name == self.look);

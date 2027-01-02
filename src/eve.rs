@@ -1424,6 +1424,7 @@ impl Eve {
                         || thought.misses_time(&memory)
                         || thought.does_not_tell_how(&memory)
                         || mind::only_announces(&thought.to_person)
+                        || thought.says_nothing(&memory)
                         || mind::other_letters(&thought.to_person, mind::newest(&memory))) =>
             {
                 let (key, history) = (thinking.key, thinking.history);

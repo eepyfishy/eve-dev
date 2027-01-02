@@ -2031,6 +2031,27 @@ fn what_takes_steps_is_worked_out_before_she_speaks() {
 }
 
 #[test]
+fn an_empty_answer_is_asked_again() {
+    let shared = Rc::default();
+    let mut here = Place::new("desk", ALL, &shared);
+    here.press("call-me", "Mika");
+    here.press("say", "cat: Socks");
+    let before = here.node.asked.len();
+    let mut nothing = reply("");
+    nothing["look"] = json!("camera");
+    here.answer(nothing);
+    assert_eq!(here.node.asked.len(), before + 1);
+    here.answer(reply("Socks is a nice name."));
+    assert!(here.page().contains("Socks is a nice name."));
+    // She looks again in another language too.
+    here.press("say", "como se llama my cat?");
+    let before = here.node.asked.len();
+    here.answer(reply("Du hast mir noch nichts von deinem Kater gesagt."));
+    assert_eq!(here.node.asked.len(), before + 1);
+    here.answer(reply("Socks."));
+}
+
+#[test]
 fn what_she_kept_is_looked_at_before_she_denies_it() {
     let shared = Rc::default();
     let mut here = Place::new("desk", ALL, &shared);
